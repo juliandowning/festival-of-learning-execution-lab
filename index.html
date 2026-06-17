@@ -719,7 +719,7 @@ body::before{
 
 </style>
 </head>
-<body>
+<body class="light">
 
 <!-- ═══════════════ HOME ═══════════════ -->
 <section id="s-home" class="screen on">
@@ -730,7 +730,7 @@ body::before{
         <svg viewBox="0 0 18 18" fill="none"><text x="1" y="14" font-family="'Open Sans',sans-serif" font-weight="800" font-size="13" fill="#000">XL</text></svg>
       </div>
       <div class="dx-logo-stack" style="text-align:center;">
-        <span class="dx-logo-text" style="font-size:1rem;">Xperience<span>Labs</span>.ai</span>
+        <span class="dx-logo-text" style="font-size:1rem;">Digital<span>Xperience</span>.ai</span>
         <span class="dx-logo-sub" style="text-align:center;">Execution Lab</span>
       </div>
     </div>
@@ -741,7 +741,7 @@ body::before{
     <span>🎓</span> Kingston Festival of Learning 2026
   </div>
 
-  <h1 class="home-h">Can you reach the<br><em>1% Club?</em></h1>
+  <h1 class="home-h">Can you execute<br><em>consistently under pressure?</em></h1>
 
   <p class="home-sub">
     5 questions. 5 levels. Prove you can make the right marketing decisions under pressure.
@@ -780,22 +780,11 @@ body::before{
     </div>
   </div>
 
-  <div class="mode-toggle">
-    <span class="toggle-icon">🌙</span>
-    <label class="toggle-switch">
-      <input type="checkbox" id="modeToggle" onchange="toggleMode(this.checked)">
-      <div class="toggle-track"></div>
-      <div class="toggle-thumb"></div>
-    </label>
-    <span class="toggle-icon">☀️</span>
-    <span class="mode-toggle-label" id="modeLabel">Dark Mode</span>
-  </div>
-
-  <button class="btn-start" onclick="startGame()">🚀 Enter the Club</button>
-  <p class="home-meta-line" style="font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:10px;animation:fadeUp .4s .22s ease both;">Execution Lab &nbsp;·&nbsp; 5 Levels</p>
+  <button class="btn-start" onclick="startGame()">🎯 Start Execution Lab</button>
+  <p class="home-meta-line" style="font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:10px;animation:fadeUp .4s .22s ease both;">Digital Marketing Game &nbsp;·&nbsp; 5 Levels</p>
 
   <footer class="footer" style="margin-top:28px;">
-    © 2026 <a href="https://xperiencelabs.ai" target="_blank">XperienceLabs</a> — All rights reserved. Unauthorised copying or reproduction prohibited.
+    © 2026 <a href="https://digitalxperience.ai" target="_blank">DigitalXperience.ai</a> — All rights reserved. Unauthorised copying or reproduction prohibited.
   </footer>
 </section>
 
@@ -874,7 +863,7 @@ body::before{
     <a class="btn btn-ghost platform-only" href="https://app.xperiencelabs.ai/dashboard" style="text-decoration:none;">← Dashboard</a>
 
   <footer class="footer">
-    © 2026 <a href="https://digitalxperience.ai" target="_blank">XperienceLabs</a> — All rights reserved. Unauthorised copying or reproduction prohibited.
+    © 2026 <a href="https://digitalxperience.ai" target="_blank">DigitalXperience.ai</a> — All rights reserved. Unauthorised copying or reproduction prohibited.
   </footer>
 </section>
 
@@ -908,7 +897,7 @@ body::before{
   <button class="btn-replay" onclick="restartGame()">🔁 Play Again</button>
 
   <footer class="footer">
-    © 2026 <a href="https://xperiencelabs.ai" target="_blank">XperienceLabs</a> — All rights reserved. Unauthorised copying or reproduction prohibited.
+    © 2026 <a href="https://digitalxperience.ai" target="_blank">DigitalXperience.ai</a> — All rights reserved. Unauthorised copying or reproduction prohibited.
   </footer>
 </section>
 
@@ -1795,23 +1784,10 @@ function updateModeLabel(isDark) {
   const l = document.getElementById('modeLabel');
   if (l) l.textContent = isDark ? 'Dark Mode' : 'Light Mode';
 }
-else {
-    enableLightMode();
-    localStorage.setItem('xl_theme', 'light');
-  }
-  updateModeLabel(isDark);
-  const t = document.getElementById('modeToggle');
-  if (t) t.checked = isDark;
-}
 
-// Light mode is default — xl_theme key — ignores system preference
+// Always light mode for this edition
 (function() {
-  const saved = localStorage.getItem('xl_theme');
-  if (saved === 'dark') enableDarkMode();
-  else enableLightMode(); // default: light
-  const t = document.getElementById('modeToggle');
-  if (t) t.checked = document.body.classList.contains('light');
-  updateModeLabel(!document.body.classList.contains('light'));
+  enableLightMode();
 })();
 
 /* Apply unlock/lock state + mode UI after DOM + theme settled */
@@ -1827,49 +1803,6 @@ window.XLSim = {
 };
 
 </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./xl-engine.js"></script>
-<script>
-/* ── XL Engine init ──────────────────────────────────────── */
-(async function() {
-  if (window.XL && typeof window.XL.init === 'function') {
-    var xlResult = await window.XL.init('1pct-club');
-    if (xlResult && xlResult.savedState && window.XLSim && typeof window.XLSim.restoreState === 'function') {
-      window.XLSim.restoreState(xlResult.savedState);
-      // Resume UI at saved phase/round
-      try { if (state && state.levelIdx > 0) { showScreen('s-game'); renderQuestion(); } } catch(e) { console.warn('[XL] Resume render failed:', e); }
-    }
-  }
-})();
-
-/* ── Trial mode theme toggle ─────────────────────────────── */
-catch(e) {}
-    document.getElementById('trialThemeIcon').textContent = '☀️';
-    document.getElementById('trialThemeLabel').textContent = 'Light';
-  } else {
-    if (typeof enableDarkMode === 'function') enableDarkMode();
-    else document.body.classList.remove('light');
-    try { localStorage.setItem('xl_theme', 'dark'); } catch(e) {}
-    document.getElementById('trialThemeIcon').textContent = '🌙';
-    document.getElementById('trialThemeLabel').textContent = 'Dark';
-  }
-}
-
-/* Show toggle only in trial mode — after XL.init() resolves */
-(function() {
-  if (!btn) return;
-  // Show immediately — XL.init() will hide it if platform mode
-  btn.classList.add('on');
-  // Set initial label based on current theme
-  var xl = localStorage.getItem('xl_theme');
-  var isLight = xl === 'light' || (!xl && document.body.classList.contains('light'));
-  document.getElementById('trialThemeIcon').textContent = isLight ? '☀️' : '🌙';
-  document.getElementById('trialThemeLabel').textContent = isLight ? 'Light' : 'Dark';
-})();
-
-</script>
-
-
 
 </body>
 </html>
